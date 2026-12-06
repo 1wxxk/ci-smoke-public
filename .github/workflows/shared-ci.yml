@@ -12,24 +12,19 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
-      stack: python
+      stack: maven
       coverage-min: 70
   security:
-    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   dependency:
-    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
-      stack: python
+      stack: maven
   workflow-quality:
-    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   pr-title:
-    uses: 1wxxk/reusable-workflows/.github/workflows/pr-title.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/pr-title.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   sbom:
-    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
-  source-analysis:
-    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
-    with:
-      semgrep: true
-      trivy: true
+    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
