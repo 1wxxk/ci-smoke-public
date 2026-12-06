@@ -1,0 +1,50 @@
+name: Action upgrade smoke
+on:
+  pull_request:
+    paths: ['.github/workflows/action-upgrade-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          printf 'class Smoke { public static void main(String[] args) { if (Runtime.version().feature()!=21) throw new AssertionError(); } }' > Smoke.java
+          javac Smoke.java
+          java Smoke
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - run: |
+          mkdir -p fixture
+          printf 'FROM scratch\nCOPY marker /marker\nUSER 65532:65532\n' > fixture/Dockerfile
+          echo synthetic > fixture/marker
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: fixture
+          push: false
+          tags: synthetic-ci:test
+          sbom: true
+          provenance: mode=min
+          outputs: type=oci,dest=/tmp/synthetic-image.tar
+      - run: test -s /tmp/synthetic-image.tar
+  artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo synthetic > marker.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: upgrade-smoke
+          path: marker.txt
+          retention-days: 1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: upgrade-smoke
+          path: downloaded
+      - run: cmp marker.txt downloaded/marker.txt
