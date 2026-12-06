@@ -1,0 +1,13 @@
+{
+  "name": "synthetic-ci-node",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build": "node --check app.js",
+    "test:coverage": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=app.js --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
+  },
+  "dependencies": {
+    "picocolors": "1.1.1"
+  }
+}
