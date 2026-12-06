@@ -1,0 +1,11 @@
+name: Shared CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@c3602756cf94a6d5d473a3a9b4a1938a578b836b
+    with:
+      stack: python
+  security:
+    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@c3602756cf94a6d5d473a3a9b4a1938a578b836b
