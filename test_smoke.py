@@ -1,2 +1,5 @@
+from app import supported
+
 def test_smoke():
-    assert 1 + 1 == 2
+    assert supported('2.0')
+    assert not supported('0.9')

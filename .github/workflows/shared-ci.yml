@@ -1,11 +1,35 @@
 name: Shared CI
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: shared-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@c3602756cf94a6d5d473a3a9b4a1938a578b836b
+    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@45f044615899848bd5de320283135c35b8dba5da
     with:
       stack: python
+      coverage-min: 70
   security:
-    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@c3602756cf94a6d5d473a3a9b4a1938a578b836b
+    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@45f044615899848bd5de320283135c35b8dba5da
+  dependency:
+    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@45f044615899848bd5de320283135c35b8dba5da
+    with:
+      stack: python
+  workflow-quality:
+    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@45f044615899848bd5de320283135c35b8dba5da
+  pr-title:
+    uses: 1wxxk/reusable-workflows/.github/workflows/pr-title.yml@45f044615899848bd5de320283135c35b8dba5da
+  sbom:
+    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@45f044615899848bd5de320283135c35b8dba5da
+  source-analysis:
+    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@45f044615899848bd5de320283135c35b8dba5da
+    with:
+      semgrep: true
+      trivy: true
