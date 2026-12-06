@@ -1,0 +1,28 @@
+name: Managed release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag (vX.Y.Z)'
+        required: true
+        type: string
+      prerelease:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@88f15f41814734d7750a3716a4881e432ac9426e
+    with:
+      stack: python
+  scan:
+    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@88f15f41814734d7750a3716a4881e432ac9426e
+  run-feature:
+    needs: [verify, scan]
+    permissions:
+      contents: write
+    uses: 1wxxk/reusable-workflows/.github/workflows/release.yml@88f15f41814734d7750a3716a4881e432ac9426e
+    with:
+      tag: ${{ inputs.tag }}
+      prerelease: ${{ inputs.prerelease }}
