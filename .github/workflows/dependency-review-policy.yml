@@ -1,0 +1,14 @@
+name: Dependency Review Policy
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-review:
+    uses: 1wxxk/reusable-workflows/.github/workflows/dependency-review.yml@21b5185911adbb479b24add244b191baadd73e43
+    with:
+      deny-licenses: ""
