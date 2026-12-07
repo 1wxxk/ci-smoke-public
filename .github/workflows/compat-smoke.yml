@@ -1,0 +1,52 @@
+name: Reusable CI compatibility smoke
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/compat-smoke.yml'
+      - 'compat_fixture.py'
+      - 'test_compat_fixture.py'
+permissions:
+  contents: read
+concurrency:
+  group: compat-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@60e1c93a0eb314411d32389199f2a0356097f93e
+    with:
+      stack: python
+      skip-docs-only: true
+  security:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: 1wxxk/github-workflows/.github/workflows/security.yml@60e1c93a0eb314411d32389199f2a0356097f93e
+  workflow-quality:
+    uses: 1wxxk/github-workflows/.github/workflows/workflow-quality.yml@60e1c93a0eb314411d32389199f2a0356097f93e
+  metadata:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: 1wxxk/github-workflows/.github/workflows/metadata.yml@60e1c93a0eb314411d32389199f2a0356097f93e
+    with:
+      language: ko
+      assign-owner: false
+  required-gate:
+    name: Shared CI required gate
+    if: always()
+    needs: [ci, security, workflow-quality, metadata]
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require each check
+        env:
+          CI_RESULT: ${{ needs.ci.result }}
+          SECURITY_RESULT: ${{ needs.security.result }}
+          QUALITY_RESULT: ${{ needs.workflow-quality.result }}
+          METADATA_RESULT: ${{ needs.metadata.result }}
+        run: |
+          set -euo pipefail
+          test "$CI_RESULT:$SECURITY_RESULT:$QUALITY_RESULT:$METADATA_RESULT" = success:success:success:success
