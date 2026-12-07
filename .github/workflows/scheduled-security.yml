@@ -11,14 +11,14 @@ concurrency:
 jobs:
   dependency:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@21b5185911adbb479b24add244b191baadd73e43
+    uses: 1wxxk/github-workflows/.github/workflows/dependencies.yml@21b5185911adbb479b24add244b191baadd73e43
     with:
       stack: python
   trivy:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@21b5185911adbb479b24add244b191baadd73e43
+    uses: 1wxxk/github-workflows/.github/workflows/source-analysis.yml@21b5185911adbb479b24add244b191baadd73e43
     with:
       trivy: true
   licenses:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    uses: 1wxxk/reusable-workflows/.github/workflows/license-audit.yml@21b5185911adbb479b24add244b191baadd73e43
+    uses: 1wxxk/github-workflows/.github/workflows/license-audit.yml@21b5185911adbb479b24add244b191baadd73e43
