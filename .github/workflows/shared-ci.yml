@@ -12,24 +12,42 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       stack: python
+      skip-docs-only: true
       coverage-min: 70
   security:
-    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   dependency:
-    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       stack: python
   workflow-quality:
-    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   pr-title:
-    uses: 1wxxk/reusable-workflows/.github/workflows/pr-title.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/pr-title.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   sbom:
-    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   source-analysis:
-    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@fa40005d9abdf0d67b68402acf369226a2bd0832
+    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       semgrep: true
       trivy: true
+  required-gate:
+    name: Shared CI required gate
+    if: always()
+    needs: [ci, security, dependency, workflow-quality, pr-title, sbom, source-analysis]
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require all selected jobs to succeed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+          EXPECTED: 7
+        run: |
+          python3 -c 'import json,os,sys; r=json.loads(os.environ["RESULTS"]); sys.exit(0 if len(r)==int(os.environ["EXPECTED"]) and all(x=="success" for x in r) else 1)'
