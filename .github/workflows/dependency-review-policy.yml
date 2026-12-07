@@ -9,6 +9,6 @@ permissions:
   contents: read
 jobs:
   dependency-review:
-    uses: 1wxxk/reusable-workflows/.github/workflows/dependency-review.yml@21b5185911adbb479b24add244b191baadd73e43
+    uses: 1wxxk/reusable-workflows/.github/workflows/dependency-review.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       deny-licenses: ""
