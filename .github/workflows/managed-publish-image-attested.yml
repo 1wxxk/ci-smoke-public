@@ -5,22 +5,22 @@ permissions:
   contents: read
 jobs:
   verify:
-    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
       stack: python
       coverage-min: 70
   scan:
-    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/security.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   dependency:
-    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/dependencies.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
       stack: python
   workflow-quality:
-    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/workflow-quality.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   sbom:
-    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/sbom.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   source-analysis:
-    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/source-analysis.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
       semgrep: true
       trivy: true
@@ -31,4 +31,4 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: 1wxxk/reusable-workflows/.github/workflows/publish-image-attested.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/publish-image-attested.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13

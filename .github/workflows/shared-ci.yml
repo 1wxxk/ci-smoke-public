@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    uses: 1wxxk/reusable-workflows/.github/workflows/ci.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       stack: python
       skip-docs-only: true
@@ -21,19 +21,19 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: 1wxxk/reusable-workflows/.github/workflows/security.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/security.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   dependency:
-    uses: 1wxxk/reusable-workflows/.github/workflows/dependencies.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/dependencies.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       stack: python
   workflow-quality:
-    uses: 1wxxk/reusable-workflows/.github/workflows/workflow-quality.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/workflow-quality.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   pr-title:
-    uses: 1wxxk/reusable-workflows/.github/workflows/pr-title.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/pr-title.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   sbom:
-    uses: 1wxxk/reusable-workflows/.github/workflows/sbom.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/sbom.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   source-analysis:
-    uses: 1wxxk/reusable-workflows/.github/workflows/source-analysis.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/source-analysis.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
       semgrep: true
       trivy: true
