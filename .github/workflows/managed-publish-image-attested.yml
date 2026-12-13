@@ -18,7 +18,7 @@ jobs:
   workflow-quality:
     uses: 1wxxk/github-workflows/.github/workflows/workflow-quality.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   sbom:
-    uses: 1wxxk/github-workflows/.github/workflows/sbom.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/sbom.yml@21b5185911adbb479b24add244b191baadd73e43
   source-analysis:
     uses: 1wxxk/github-workflows/.github/workflows/source-analysis.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
