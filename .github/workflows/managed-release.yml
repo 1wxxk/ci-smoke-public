@@ -22,7 +22,7 @@ jobs:
     needs: [verify, scan]
     permissions:
       contents: write
-    uses: 1wxxk/github-workflows/.github/workflows/release.yml@88f15f41814734d7750a3716a4881e432ac9426e
+    uses: 1wxxk/github-workflows/.github/workflows/release.yml@21b5185911adbb479b24add244b191baadd73e43
     with:
       tag: ${{ inputs.tag }}
       prerelease: ${{ inputs.prerelease }}
