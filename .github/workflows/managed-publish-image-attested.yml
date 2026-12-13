@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
+    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@21b5185911adbb479b24add244b191baadd73e43
     with:
       stack: python
       coverage-min: 70

@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/ci.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
     with:
       stack: python
       skip-docs-only: true
