@@ -31,7 +31,7 @@ jobs:
   pr-title:
     uses: 1wxxk/github-workflows/.github/workflows/pr-title.yml@32016f32d43142f5e61e0e599491e976c4ea5490
   sbom:
-    uses: 1wxxk/github-workflows/.github/workflows/sbom.yml@32016f32d43142f5e61e0e599491e976c4ea5490
+    uses: 1wxxk/github-workflows/.github/workflows/sbom.yml@87d7bbdb4d1f062505eb524afb5f2f216529bc13
   source-analysis:
     uses: 1wxxk/github-workflows/.github/workflows/source-analysis.yml@32016f32d43142f5e61e0e599491e976c4ea5490
     with:
